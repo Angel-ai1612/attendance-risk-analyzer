@@ -70,7 +70,7 @@ Student Data → Feature Engineering → ML Model → Risk Prediction → Interv
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/attendance-risk-analyzer.git
+git clone https://github.com/Angel-ai1612/attendance-risk-analyzer.git
 cd attendance-risk-analyzer
 
 # Create virtual environment
@@ -87,14 +87,14 @@ pip install -r requirements.txt
 # 1. Generate data
 python src/data_generator.py
 
-# 2. Train models
+# 2. Build features from the generated data
+python src/feature_engineering.py
+
+# 3. Train and evaluate the baseline model
 python src/model_training.py
 
-# 3. Evaluate models
-python src/model_evaluation.py
-
-# 4. Launch dashboard
-streamlit run dashboard/app.py
+# 4. Launch the dashboard from the repository root
+streamlit run app.py
 ```
 
 ---
@@ -105,20 +105,17 @@ streamlit run dashboard/app.py
 attendance-risk-analyzer/
 ├── config.yaml              # All settings (data, model, evaluation)
 ├── requirements.txt         # Python dependencies
-├── FEATURES.md              # Feature engineering documentation
+├── Features.md              # Feature engineering documentation
 ├── src/
 │   ├── data_generator.py    # Simulate student attendance data
 │   ├── feature_engineering.py
-│   ├── model_training.py
-│   ├── model_evaluation.py
-│   └── explainability.py    # SHAP analysis
+│   └── model_training.py    # Training and evaluation
 ├── models/                  # Saved .pkl files
 ├── data/                    # Generated datasets
 ├── outputs/
 │   ├── plots/               # Visualizations
 │   └── reports/             # PDF reports
-└── dashboard/
-    └── app.py               # Streamlit interface
+└── app.py                   # Streamlit interface
 ```
 
 ---
