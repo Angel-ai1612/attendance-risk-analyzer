@@ -220,3 +220,14 @@ Potential additions:
 ---
 
 **Questions? See feature engineering logic in `src/feature_engineering.py`**
+## Dashboard chart checks
+
+The risk-distribution pie uses the same label colors at every category frequency: High Risk is red, Warning is amber, and Safe is green. Missing categories do not shift the colors assigned to the remaining slices.
+
+With the project requirements installed, run the chart regression tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+These tests construct Plotly figures without starting Streamlit or loading trained models.
