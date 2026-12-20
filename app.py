@@ -12,6 +12,7 @@ from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
+from src.risk_charts import risk_distribution_chart
 
 # Page config
 st.set_page_config(
@@ -166,19 +167,7 @@ def overview_tab(df, config):
         st.subheader("📊 Risk Distribution")
         risk_counts = df['risk_label'].value_counts()
         
-        fig = go.Figure(data=[go.Pie(
-            labels=risk_counts.index,
-            values=risk_counts.values,
-            hole=0.4,
-            marker=dict(colors=['#EF4444', '#10B981', '#F59E0B']),
-            textinfo='label+percent',
-            textfont=dict(size=14)
-        )])
-        fig.update_layout(
-            showlegend=True,
-            height=350,
-            margin=dict(t=20, b=20, l=20, r=20)
-        )
+        fig = risk_distribution_chart(risk_counts)
         st.plotly_chart(fig, use_container_width=True)
     
     with col2:
