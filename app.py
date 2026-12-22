@@ -12,6 +12,7 @@ from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime
+from src.student_filters import filter_students_by_risk
 
 # Page config
 st.set_page_config(
@@ -261,23 +262,28 @@ def student_lookup_tab(df, model, config):
     # Search
     col1, col2 = st.columns([2, 1])
     
-    with col1:
-        student_id = st.selectbox(
-            "Select Student ID",
-            options=df['student_id'].unique(),
-            index=0
-        )
-    
     with col2:
         risk_filter = st.multiselect(
             "Filter by Risk Level",
             options=['High Risk', 'Warning', 'Safe'],
             default=['High Risk', 'Warning', 'Safe']
         )
-    
-    # Get student data
-    student = df[df['student_id'] == student_id].iloc[0]
-    
+
+    filtered_students = filter_students_by_risk(df, risk_filter)
+    if filtered_students.empty:
+        st.info("No students match the selected risk levels.")
+        return
+
+    with col1:
+        student_id = st.selectbox(
+            "Select Student ID",
+            options=filtered_students['student_id'].unique(),
+            index=0
+        )
+
+    # Resolve the selected row from the same filtered set as the selector.
+    student = filtered_students[filtered_students['student_id'] == student_id].iloc[0]
+
     # Student Overview
     st.markdown("### 👤 Student Profile")
     
