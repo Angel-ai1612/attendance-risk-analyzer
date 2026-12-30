@@ -240,7 +240,7 @@ def main():
     logger.info(f"\n📁 Model saved to: {model_path}")
     logger.info(f"🎯 Test Accuracy: {metrics['accuracy']*100:.2f}%")
     logger.info(f"🎯 ROC-AUC: {metrics['roc_auc']:.4f}")
-    logger.info(f"\n🚀 Next step: python src/model_evaluation.py")
+    logger.info(f"\n🚀 Next step: streamlit run app.py")
 
 
 if __name__ == '__main__':
